@@ -39,3 +39,38 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO \
             build
+
+  package:
+    name: Package unsigned IPA
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Release for iOS device (unsigned)
+        working-directory: ThadmanRunSheet
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project ThadmanRunSheet.xcodeproj \
+            -scheme ThadmanRunSheet \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package .ipa
+        working-directory: ThadmanRunSheet
+        run: |
+          mkdir -p Payload
+          cp -R "build/Build/Products/Release-iphoneos/ThadmanRunSheet.app" Payload/
+          zip -qry ThadmanRunSheet-unsigned.ipa Payload
+          ls -la ThadmanRunSheet-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ThadmanRunSheet-unsigned-ipa
+          path: ThadmanRunSheet/ThadmanRunSheet-unsigned.ipa
+          retention-days: 30
