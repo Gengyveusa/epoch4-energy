@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UIKit
 
 /// The "I'm getting sidetracked" capture. Tap the mic, say where you left
 /// off, and the on-device transcription lands in the run sheet. You can
@@ -26,7 +27,7 @@ struct ParkSheet: View {
                 TextEditor(text: $text)
                     .frame(minHeight: 120)
                     .padding(8)
-                    .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
+                    .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
                     .overlay(alignment: .topLeading) {
                         if text.isEmpty {
                             Text(transcriber.isRecording ? "Listening…" : "e.g. \"Stopped at wiring the auth flow, next step is the token refresh\"")

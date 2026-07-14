@@ -1,0 +1,41 @@
+name: iOS Build (Thadman RunSheet)
+
+on:
+  push:
+    branches:
+      - "cursor/thadman-runsheet-ios-7cca"
+    paths:
+      - "ThadmanRunSheet/**"
+      - ".github/workflows/ios-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build for iOS Simulator
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: |
+          xcodebuild -version
+          xcrun --show-sdk-version --sdk iphonesimulator
+
+      - name: Run priority engine tests
+        working-directory: ThadmanRunSheet
+        run: |
+          swiftc ThadmanRunSheet/Services/PriorityEngine.swift DevTests/main.swift -o /tmp/enginetest
+          /tmp/enginetest
+
+      - name: Build app (no code signing)
+        working-directory: ThadmanRunSheet
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project ThadmanRunSheet.xcodeproj \
+            -scheme ThadmanRunSheet \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build

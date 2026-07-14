@@ -16,7 +16,7 @@ final class SpeechTranscriber: ObservableObject {
     private var task: SFSpeechRecognitionTask?
 
     func requestPermissions() async -> Bool {
-        let speechStatus = await withCheckedContinuation { continuation in
+        let speechStatus = await withCheckedContinuation { (continuation: CheckedContinuation<SFSpeechRecognizerAuthorizationStatus, Never>) in
             SFSpeechRecognizer.requestAuthorization { status in
                 continuation.resume(returning: status)
             }
