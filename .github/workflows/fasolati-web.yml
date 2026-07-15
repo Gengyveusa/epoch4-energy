@@ -1,0 +1,46 @@
+name: Fasolati Web
+
+on:
+  push:
+    branches:
+      - "cursor/fasolati-web-dashboard-7cca"
+    paths:
+      - "fasolati-web/**"
+      - ".github/workflows/fasolati-web.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: fasolati-web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: fasolati-web/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm run test
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: fasolati-web-dist
+          path: fasolati-web/dist
+          retention-days: 14
