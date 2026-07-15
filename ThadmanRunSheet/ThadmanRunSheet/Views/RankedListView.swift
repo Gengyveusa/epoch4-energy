@@ -141,14 +141,32 @@ struct RankedListView: View {
     }
 
     private var emptyState: some View {
-        ContentUnavailableView {
-            Label("No builds yet", systemImage: "hammer")
-        } description: {
+        VStack(spacing: 20) {
+            Spacer()
+
+            Image(systemName: "checklist")
+                .font(.system(size: 54))
+                .foregroundStyle(.secondary)
+
+            RunningManView()
+                .frame(height: 70)
+
+            Text("No builds yet")
+                .font(.title2.bold())
+
             Text("Add a build with +, or connect GitHub in Settings and pull down to sync.")
-        } actions: {
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 40)
+
             Button("Add a build") { showingAdd = true }
                 .buttonStyle(.borderedProminent)
+
+            Spacer()
+            Spacer()
         }
+        .frame(maxWidth: .infinity)
     }
 
     private func syncGitHub() async {
