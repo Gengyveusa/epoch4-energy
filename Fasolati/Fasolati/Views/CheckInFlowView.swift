@@ -72,7 +72,7 @@ struct CheckInFlowView: View {
                 CaptureGuideCard(
                     icon: "camera.viewfinder",
                     title: "Guided photos",
-                    body: "Take a few well-lit photos: a smile, then lift your top lip and pull down the bottom lip to show the gumline. Front and both sides if you can."
+                    message: "Take a few well-lit photos: a smile, then lift your top lip and pull down the bottom lip to show the gumline. Front and both sides if you can."
                 )
 
                 if !capturedPhotos.isEmpty {
@@ -310,7 +310,7 @@ private struct SignalSlider: View {
 private struct CaptureGuideCard: View {
     let icon: String
     let title: String
-    let body: String
+    let message: String
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -319,7 +319,7 @@ private struct CaptureGuideCard: View {
                 .foregroundStyle(.tint)
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.headline)
-                Text(body).font(.subheadline).foregroundStyle(.secondary)
+                Text(message).font(.subheadline).foregroundStyle(.secondary)
             }
         }
         .padding()
