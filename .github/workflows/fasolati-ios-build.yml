@@ -1,0 +1,76 @@
+name: Fasolati iOS Build
+
+on:
+  push:
+    branches:
+      - "cursor/fasolati-oral-health-7cca"
+    paths:
+      - "Fasolati/**"
+      - ".github/workflows/fasolati-ios-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build for iOS Simulator
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: |
+          xcodebuild -version
+          xcrun --show-sdk-version --sdk iphonesimulator
+
+      - name: Run science engine tests
+        working-directory: Fasolati
+        run: |
+          swiftc Fasolati/Services/ScienceEngine.swift DevTests/main.swift -o /tmp/scitest
+          /tmp/scitest
+
+      - name: Build app (no code signing)
+        working-directory: Fasolati
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Fasolati.xcodeproj \
+            -scheme Fasolati \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+  package:
+    name: Package unsigned IPA
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Release for iOS device (unsigned)
+        working-directory: Fasolati
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Fasolati.xcodeproj \
+            -scheme Fasolati \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package .ipa
+        working-directory: Fasolati
+        run: |
+          mkdir -p Payload
+          cp -R "build/Build/Products/Release-iphoneos/Fasolati.app" Payload/
+          zip -qry Fasolati-unsigned.ipa Payload
+          ls -la Fasolati-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fasolati-unsigned-ipa
+          path: Fasolati/Fasolati-unsigned.ipa
+          retention-days: 30
