@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real health — DARKHORSE</title>
+  <meta name="description" content="Thirty seconds. Look, smell, feel. A narrative of what your mouth may be saying about the rest of you.">
+  <meta name="theme-color" content="#0a0c10">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="health.css">
+</head>
+<body class="health-app">
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="mark" href="../">DARKHORSE</a>
+    <nav class="nav">
+      <a href="../#manifesto">Manifesto</a>
+      <a href="./" aria-current="page">Health</a>
+    </nav>
+  </header>
+
+  <main class="checkin">
+    <section class="checkin-intro" id="intro">
+      <p class="eyebrow">The door</p>
+      <h1>Real health.</h1>
+      <p class="lede">Your mouth is a window. Thirty seconds — look, smell, feel — then we hold up a mirror. Educational, not a diagnosis. Serious hunger only.</p>
+      <button class="cta primary" type="button" id="start-btn">Begin check-in</button>
+      <p class="disclaimer">Not a medical device. Does not diagnose, treat, or prevent disease. If something concerns you, talk to your dentist or physician.</p>
+    </section>
+
+    <section class="checkin-flow" id="flow" hidden>
+      <div class="progress" aria-hidden="true">
+        <span class="progress-bar" id="progress-bar"></span>
+      </div>
+      <p class="step-label" id="step-label">1 / 3</p>
+      <h2 id="step-title">Look</h2>
+      <p class="step-prompt" id="step-prompt">How does your mouth look right now — gums, tongue, teeth, overall color and calm?</p>
+
+      <div class="scale" role="group" aria-labelledby="step-title">
+        <button type="button" class="scale-btn" data-value="1">1<span>Dim</span></button>
+        <button type="button" class="scale-btn" data-value="2">2<span></span></button>
+        <button type="button" class="scale-btn" data-value="3">3<span>Steady</span></button>
+        <button type="button" class="scale-btn" data-value="4">4<span></span></button>
+        <button type="button" class="scale-btn" data-value="5">5<span>Clear</span></button>
+      </div>
+
+      <div class="flow-nav">
+        <button class="cta ghost" type="button" id="back-btn" hidden>Back</button>
+      </div>
+    </section>
+
+    <section class="checkin-report" id="report" hidden>
+      <p class="eyebrow">Today’s chapter</p>
+      <h2 id="report-title">Held.</h2>
+      <article class="chapter" id="chapter"></article>
+      <div class="systems" id="systems" aria-label="System signals"></div>
+      <div class="cta-row report-actions">
+        <button class="cta primary" type="button" id="again-btn">Another check-in</button>
+        <a class="cta ghost" href="../">Back to DARKHORSE</a>
+      </div>
+      <p class="disclaimer">Grounded in patterns — not prophecy. Take what serves you to a clinician you trust.</p>
+    </section>
+  </main>
+
+  <script src="health.js"></script>
+</body>
+</html>

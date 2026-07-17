@@ -1,18 +1,26 @@
-# Epoch #4 Energy Framework
+# DARKHORSE
 
-A scholarly white paper exploring energy from cosmic to biological scales
+Working brand name (final name deferred). A brand universe for imagination dark horses — underestimated builders who ask why, then execute.
 
-Author: S. Thaddeus Connelly, DDS, MD, PhD, FACS
+## Spine
 
-## Sections
-- [Introduction](https://epoch4-energy.com/#introduction): Overview of energy as the unifying concept across cosmology, physics, biology, and information.
-- [Cosmic Scale](https://epoch4-energy.com/#cosmic): Explains the universe's energy budget and the role of dark energy and dark matter.
-- [Classical Mechanics](https://epoch4-energy.com/#classical): Defines kinetic and potential energy, work, and the First Law of Thermodynamics.
-- [Relativity](https://epoch4-energy.com/#relativity): Explores mass-energy equivalence and relativistic energy relations.
-- [Bioenergetics](https://epoch4-energy.com/#bioenergetics): Describes ATP production, mitochondrial gradients, and metabolic work.
-- [Entropy](https://epoch4-energy.com/#entropy): Explains the Second Law, entropy growth, and energy quality.
-- [Complexity](https://epoch4-energy.com/#complexity): Introduces dissipative structures and self-organization in living systems.
-- [Least Action](https://epoch4-energy.com/#least-action): Shows how action principles generate physical laws and biological optimization.
-- [Noether's Theorem](https://epoch4-energy.com/#noether): Connects symmetry to conservation laws and energetic stability.
-- [Information Thermodynamics](https://epoch4-energy.com/#info): Details Landauer's principle and the physics of information.
-- [Conclusion](https://epoch4-energy.com/#conclusion): Synthesizes energy, entropy, symmetry, and information for Epoch #4.
+Ask why. Then build. Information is primary. Health opens the gate. Hold people while they rise. Mad money fuels bigger love and bigger builds.
+
+## Voice
+
+Quiet steel. Savage, dry with sudden warmth. Priests of the craft and friends who tell hard truth.
+
+Stealable words: mad money, hold.
+
+Banned: synergy, lean in, disrupt, authentic, vibe, journey.
+
+## Offer
+
+Real health is the door. Premium. Unapologetic.
+Web check-in at `/health/` — look / smell / feel → narrative chapter + system meters.
+Educational wellness tool, not a medical device.
+
+## Site
+
+Static gravity landing + manifesto + health product door. Replaces Epoch #4 Energy.
+See `STEPS.md` for the 100-step spine.
