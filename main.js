@@ -21,15 +21,4 @@
     lines.forEach((line) => line.classList.add("in"));
   }
 
-  const form = document.getElementById("access-form");
-  const note = document.getElementById("form-note");
-  if (form && note) {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const email = new FormData(form).get("email");
-      if (!email) return;
-      form.hidden = true;
-      note.hidden = false;
-    });
-  }
 })();

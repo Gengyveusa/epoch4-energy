@@ -17,7 +17,10 @@ Banned: synergy, lean in, disrupt, authentic, vibe, journey.
 ## Offer
 
 Real health is the door. Premium. Unapologetic.
+Web check-in at `/health/` — look / smell / feel → narrative chapter + system meters.
+Educational wellness tool, not a medical device.
 
 ## Site
 
-Static gravity landing + manifesto replacing Epoch #4 Energy.
+Static gravity landing + manifesto + health product door. Replaces Epoch #4 Energy.
+See `STEPS.md` for the 100-step spine.

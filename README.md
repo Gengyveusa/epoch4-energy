@@ -1,19 +1,20 @@
 # DARKHORSE
 
-Working brand surface (name locks after the first build feels true).
+Working brand surface (name locks when the composition earns it).
 
-Static site: gravity landing page, manifesto, and health access door.
+Static site: gravity landing, manifesto, and health check-in product.
 
 ## Local
-
-Open `index.html` in a browser, or serve the folder:
 
 ```bash
 python3 -m http.server 8080
 ```
 
+- `/` — brand + manifesto
+- `/health/` — look / smell / feel check-in → narrative
+
 ## Stack
 
-- `index.html` — structure and copy
-- `styles.css` — NY night / clean fire system
-- `main.js` — manifesto reveal + access form handoff
+- `index.html` / `styles.css` / `main.js` — brand surface
+- `health/` — step 2 product door
+- `STEPS.md` — 100-step spine
